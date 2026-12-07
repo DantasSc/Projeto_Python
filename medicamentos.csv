@@ -1,0 +1,4 @@
+﻿id,nome,principio_ativo,categoria,preco,estoque,controlado,validade
+2b9c207c-7a16-4f8c-958b-4f8c15ad13ee,Paracetamol,paracetamol,Outro,30.0,19,False,03/12/2026
+d5d7161b-910e-4371-9d29-8c4e491e18ba,Revotril,rivotril,Outro,37.0,6,True,03/12/2028
+869c0c7b-29f5-4105-9147-31c3b2ee8145,Alazopano,alazopano,Outro,50.0,6,True,01/12/2030
