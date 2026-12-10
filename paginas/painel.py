@@ -30,7 +30,7 @@ def render():
     col4.metric("Faturamento", f"R$ {faturamento:.2f}")
 
     st.divider()
-    st.subheader("Alertas de estoque")
+    st.subheader("Alertas de Estoque")
     if estoque_baixo:
         st.error("Existem medicamentos que precisam de reposição.")
         st.dataframe(
@@ -38,6 +38,8 @@ def render():
             hide_index=True,
             width="stretch",
         )
+    elif not produtos:
+        st.error("Não há produtos no Estoque.")
     else:
         st.success("Nenhum medicamento com estoque baixo.")
 

@@ -1,2 +1,4 @@
 ﻿id,nome,principio_ativo,categoria,preco,estoque,controlado,validade
-
+ec45f734-875c-4c84-8506-086e2f85f9fb,Dipirona,Dipirona Monoidratada,"['Analgésico', 'Outro']",20.0,20,False,10/12/2028
+e8438e68-d5b1-4f34-a4e3-185976b9a3bf,Rivotril,Clonazepam,['Outro'],30.0,20,True,10/12/2031
+d0475161-2251-4ef5-93ae-2428e5f3243a,Sertralina,Sertralina,['Antidepressivo'],27.0,30,True,10/12/2029

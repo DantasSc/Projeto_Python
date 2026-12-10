@@ -35,6 +35,8 @@ def render():
             hide_index=True,
             width="stretch",
         )
+    elif not produtos:
+        st.error("Não há produtos no Estoque")
     else:
         st.success("Todos os medicamentos estão com estoque acima do limite.")
 
