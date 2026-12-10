@@ -12,9 +12,9 @@ def render():
     with st.form("form_cadastro"):
         nome = st.text_input("Nome comercial")
         principio = st.text_input("Princípio ativo")
-        categoria = st.selectbox(
+        categoria = st.multiselect(
             "Categoria",
-            ["Analgésico", "Antibiótico", "Anti-inflamatório", "Antialérgico", "Outro"],
+            ["Analgésico", "Antibiótico", "Anti-inflamatório", "Antialérgico","Antidepressivo","Relaxante Muscular", "Outro"]
         )
 
         col1, col2 = st.columns(2)
