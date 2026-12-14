@@ -13,7 +13,7 @@ def calcular_desconto(preco, quantidade, convenio):
     return subtotal, desconto, total
 
 
-def registrar_venda(produto, quantidade, convenio, receita):
+def registrar_venda(produto, quantidade, convenio, receita, pagamento):
     if quantidade <= 0:
         return False, "Quantidade inválida."
 
@@ -36,6 +36,7 @@ def registrar_venda(produto, quantidade, convenio, receita):
         "preco_unitario": float(produto["preco"]),
         "convenio": bool(convenio),
         "receita_retida": bool(receita),
+        "forma_pagamento": pagamento,
         "total": round(total, 2),
     }
 

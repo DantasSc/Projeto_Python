@@ -61,12 +61,24 @@ def render():
     else:
         st.info("Digite uma quantidade inteira maior que zero para calcular os valores.")
 
+    pagamento = st.selectbox(
+        "Forma de Pagamento",
+        [
+            "Pix",
+            "Dinheiro",
+            "Cartão de Debito",
+            "Cartão de Credito",
+        ],
+        key=f"venda_pagamento_{chave_venda}",
+    )
     if st.button(
         "Finalizar venda",
         key=f"finalizar_venda_{chave_venda}",
         disabled=not quantidade_valida,
     ):
-        sucesso, resultado = registrar_venda(escolha, quantidade, convenio, receita)
+        sucesso, resultado = registrar_venda(
+            escolha, quantidade, convenio, receita, pagamento
+        )
         if sucesso:
             st.session_state["venda_concluida"] = True
             atualizar_tela()

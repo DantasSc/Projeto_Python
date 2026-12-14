@@ -9,6 +9,12 @@ def render():
     vendas = st.session_state.vendas
     produtos = st.session_state.produtos
     faturamento = sum(venda["total"] for venda in vendas)
+    totais_por_pagamento = {}
+    for venda in vendas:
+        forma = venda.get("forma_pagamento") or "Não informado"
+        totais_por_pagamento[forma] = (
+            totais_por_pagamento.get(forma, 0) + venda["total"]
+        )
     vendas_controladas = [venda for venda in vendas if venda["receita_retida"]]
     estoque_baixo = [
         produto for produto in produtos
@@ -19,6 +25,19 @@ def render():
     col1.metric("Faturamento total", f"R$ {faturamento:.2f}")
     col2.metric("Vendas registradas", len(vendas))
     col3.metric("Medicamentos controlados vendidos", len(vendas_controladas))
+
+    st.divider()
+    st.subheader("Faturamento por forma de pagamento")
+    if totais_por_pagamento:
+        df_pagamentos = pd.DataFrame(
+            [
+                {"Forma de pagamento": forma, "Total": total}
+                for forma, total in totais_por_pagamento.items()
+            ]
+        )
+        st.dataframe(df_pagamentos, hide_index=True, width="stretch")
+    else:
+        st.info("Ainda não existem vendas para resumir por pagamento.")
 
     st.divider()
     st.subheader("Medicamentos controlados vendidos")

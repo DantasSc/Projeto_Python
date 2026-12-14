@@ -18,7 +18,8 @@ COLUNAS = {
     ],
     "vendas": [
         "id", "data", "medicamento", "quantidade",
-        "preco_unitario", "convenio", "receita_retida", "total",
+        "preco_unitario", "convenio", "receita_retida",
+        "forma_pagamento", "total",
     ],
 }
 
@@ -93,6 +94,7 @@ def normalizar_produtos(produtos):
 
 def normalizar_vendas(vendas):
     for venda in vendas:
+        venda["forma_pagamento"] = venda.get("forma_pagamento") or "Não informado"
         venda["quantidade"] = int(venda["quantidade"])
         venda["preco_unitario"] = float(venda["preco_unitario"])
         venda["total"] = float(venda["total"])
