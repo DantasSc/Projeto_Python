@@ -21,6 +21,7 @@ if "vendas" not in st.session_state:
     st.session_state.vendas = normalizar_vendas(carregar_csv("vendas"))
 
 
+st.sidebar.image("assets/logo-ds-pharma.png", width=230)
 st.sidebar.title("DS Pharma")
 pagina = st.sidebar.selectbox(
     "Navegação",
