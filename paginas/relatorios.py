@@ -47,19 +47,6 @@ def render():
         st.info("Nenhuma venda de medicamento controlado registrada.")
 
     st.divider()
-    st.subheader("Medicamentos para reposição")
-    if estoque_baixo:
-        st.dataframe(
-            pd.DataFrame(estoque_baixo)[["nome", "principio_ativo", "estoque"]],
-            hide_index=True,
-            width="stretch",
-        )
-    elif not produtos:
-        st.error("Não há produtos no Estoque")
-    else:
-        st.success("Todos os medicamentos estão com estoque acima do limite.")
-
-    st.divider()
     st.subheader("Histórico completo de vendas")
     if vendas:
         st.dataframe(pd.DataFrame(vendas), hide_index=True, width="stretch")
